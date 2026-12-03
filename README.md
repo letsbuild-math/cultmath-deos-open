@@ -39,7 +39,7 @@ Start with [START-HERE.md](START-HERE.md).
 - **[llms.txt](llms.txt):** a map of every standard with direct links to their raw text, for an agent to fetch the one it needs.
 - **[standards.json](standards.json):** every standard as structured data (id, title, module, one line, links).
 - **[schemas/](schemas/):** JSON Schemas for four templates: Decision Record (C1), Brief (C3), Gate (C5) and the Six-Lens Board (C13).
-- **[tools/check.mjs](tools/check.mjs):** checks a filled template against its schema. No dependencies: `node tools/check.mjs examples/brief.pass.json`. It checks shape, not substance.
+- **[tools/check.mjs](tools/check.mjs):** checks filled templates against their schemas: one file, several, or a whole folder. No dependencies: `node tools/check.mjs workspace/decisions`. It checks shape, not substance, so it prints SHAPE OK, never PASS, and lists the standard's "Done when" items for you to read against.
 - **CULT+MATH connector:** agents connected to `https://cultmath.com/mcp` can call `list_standards` and `get_standard` to read any standard by its id.
 
 ## Help improve it

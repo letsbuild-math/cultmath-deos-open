@@ -8,13 +8,18 @@
 //
 //   node tools/check.mjs examples/decision-record.pass.json
 //   node tools/check.mjs my-record.json --schema decision-record
+//   node tools/check.mjs workspace/decisions                 (every record in a folder, and its subfolders)
+//   node tools/check.mjs a.json b.json workspace/decisions   (any mix of files and folders)
 //
 // The schema is taken from --schema, or from the file name (anything containing
-// "decision-record", "brief", "gate" or "six-lens-board"). Exit 0 if it passes, 1 if not.
+// "decision-record", "brief", "gate" or "six-lens-board"). In a folder, JSON files whose name
+// matches no schema are skipped and listed. Exit 0 if every file is the right shape, 1 if any
+// is not, 2 if nothing could be checked or a file cannot be read.
 //
 // What this checks: that every required field is there and has the right shape. What it cannot
 // check: whether the falsifier is a real one, or the tradeoff is honest. A record can pass this
-// and still say nothing. Read the standard's "Done when" list for that.
+// and still say nothing. So it prints SHAPE OK, never PASS, and lists the standard's "Done when"
+// items as boxes for a person to tick.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -68,23 +73,79 @@ export function inferSchema(file) {
   return SCHEMAS.find((s) => base.includes(s)) || null;
 }
 
+// The standard a schema belongs to, read from the schema's own description: "(core/C01_….md)".
+export function standardFor(name) {
+  return (schemaFor(name).description.match(/\((core\/[^)]+\.md)\)/) || [])[1] || null;
+}
+
+// The standard's "Done when" items: what a shape check cannot confirm.
+export function doneWhen(name) {
+  const file = standardFor(name);
+  if (!file) return [];
+  const text = fs.readFileSync(path.join(ROOT, file), 'utf8');
+  const section = (text.split(/^## Done when\s*$/m)[1] || '').split(/^## /m)[0];
+  return section.split('\n').filter((l) => /^\s*- /.test(l)).map((l) => l.replace(/^\s*- /, '').trim());
+}
+
+// Expand files and folders into a list of { file, name } to check, plus the files skipped.
+export function collect(inputs, forced = null) {
+  const jobs = [];
+  const skipped = [];
+  const walk = (dir) => {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+      if (e.name.startsWith('.') || e.name === 'node_modules') continue;
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (e.name.endsWith('.json')) {
+        const name = forced || inferSchema(p);
+        if (name) jobs.push({ file: p, name }); else skipped.push(p);
+      }
+    }
+  };
+  for (const input of inputs) {
+    if (fs.existsSync(input) && fs.statSync(input).isDirectory()) walk(input);
+    else jobs.push({ file: input, name: forced || inferSchema(input) });
+  }
+  return { jobs, skipped };
+}
+
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2);
-  const file = args.find((a) => !a.startsWith('--'));
   const i = args.indexOf('--schema');
-  const name = i >= 0 ? args[i + 1] : file && inferSchema(file);
-  if (!file || !name || !SCHEMAS.includes(name)) {
-    console.error(`usage: node tools/check.mjs <file.json> [--schema ${SCHEMAS.join('|')}]`);
-    process.exit(2);
+  const forced = i >= 0 ? args[i + 1] : null;
+  const inputs = args.filter((a, j) => !a.startsWith('--') && !(i >= 0 && j === i + 1));
+  const usage = `usage: node tools/check.mjs <file.json | folder> [more files or folders] [--schema ${SCHEMAS.join('|')}]`;
+  if (!inputs.length || (forced && !SCHEMAS.includes(forced))) { console.error(usage); process.exit(2); }
+
+  const { jobs, skipped } = collect(inputs, forced);
+  let ok = 0, bad = 0, unreadable = 0;
+  const used = new Set();
+  for (const { file, name } of jobs) {
+    if (!name) { console.log(`?     ${file}  (no schema: name it *.decision-record.json, *.brief.json, *.gate.json or *.six-lens-board.json, or pass --schema)`); unreadable++; continue; }
+    let value;
+    try { value = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { console.log(`?     ${file}  cannot read: ${e.message}`); unreadable++; continue; }
+    const errs = validate(schemaFor(name), value);
+    if (errs.length) {
+      console.log(`FAIL      ${file}  (${name})`);
+      for (const e of errs) console.log(`  - ${e}`);
+      bad++;
+    } else {
+      console.log(`SHAPE OK  ${file}  (${name})`);
+      used.add(name);
+      ok++;
+    }
   }
-  let value;
-  try { value = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (e) { console.error(`cannot read ${file}: ${e.message}`); process.exit(2); }
-  const errs = validate(schemaFor(name), value);
-  if (errs.length) {
-    console.log(`FAIL  ${file}  (${name})`);
-    for (const e of errs) console.log(`  - ${e}`);
-    process.exit(1);
+  for (const f of skipped) console.log(`skipped   ${f}  (name matches no schema)`);
+
+  // Shape is not substance. Print what a person still has to read for, once per standard.
+  for (const name of used) {
+    const items = doneWhen(name);
+    if (!items.length) continue;
+    console.log(`\nNot checked: read each ${name} against ${standardFor(name)} "Done when":`);
+    for (const item of items) console.log(`  [ ] ${item}`);
   }
-  console.log(`PASS  ${file}  (${name})`);
-  console.log('  Shape only. Read the standard\'s "Done when" list to check the substance.');
+
+  console.log(`\n${jobs.length} checked: ${ok} shape OK, ${bad} fail${unreadable ? `, ${unreadable} could not be checked` : ''}${skipped.length ? `; ${skipped.length} skipped` : ''}.`);
+  if (bad) process.exit(1);
+  if (unreadable || !jobs.length) process.exit(2);
 }

@@ -1,6 +1,6 @@
 # W8 · Working With AI
 
-**Module:** Projects & People · **Version:** 1.0
+**Module:** Projects & People · **Version:** 1.1
 
 > **Plan, approve, execute, verify, deliver. In that order, every time.**
 
@@ -28,16 +28,19 @@
 3. Let it execute.
 4. Verify: check sources, recalculate numbers, open the files.
 5. Deliver.
+6. **Before the session ends, write down what it learned.** New open questions go in the question register (C8), anything that broke goes in the failure register (C9), and the day's close goes in your rhythm notes (C12). A lesson that stays in the chat is lost when the chat closes, and the daily improvement pass (C15) never sees it.
 
 ## Done when
 
 - The output was checked against its sources before anyone else saw it.
+- Every question, failure and lesson from the session is written in your workspace, not only in the chat.
 
 ## Common failures
 
 - **Skipping the plan** and getting the wrong thing done well.
 - **Trusting a citation** you did not open.
 - **Giving it access to everything** because it was easier.
+- **Fixing problems in the chat and writing none of them down.** Fast troubleshooting produces the most lessons and records the fewest.
 
 ## Template
 
@@ -46,8 +49,9 @@
 **Plan (approved [time]):**
 **Verification:** facts checked [ ] · numbers recalculated [ ] · files opened [ ]
 **Protected zones touched:** none | [and approval]
+**Written back before closing:** questions (C8) [ ] · failures (C9) [ ] · daily close (C12) [ ]
 ```
 
 ---
 
-Ipalibo Da-Wariboko · CULT+MATH LLC · November 16, 2026
+Ipalibo Da-Wariboko · CULT+MATH LLC · November 16, 2026 · Updated December 2, 2026
