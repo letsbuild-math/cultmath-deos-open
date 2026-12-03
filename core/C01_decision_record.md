@@ -1,6 +1,6 @@
 # C1 · Decision Record
 
-**Module:** Core · **Version:** 1.0
+**Module:** Core · **Version:** 1.1
 
 > **A decision you did not write down cannot be reviewed, defended or learned from.**
 
@@ -62,6 +62,8 @@
 
 **Machine-readable version:** [`schemas/decision-record.schema.json`](../schemas/decision-record.schema.json). Fill it as JSON and check it with `node tools/check.mjs your-file.json --schema decision-record`. The check confirms the fields are there, not that they are any good.
 
+**Which copy is the record:** keep one. If you check records with `tools/check.mjs`, the JSON file is the record and any Markdown version is a view of it, so change the JSON first and then the view. If you do not use the checker, the Markdown is the record. Keeping both by hand means they drift, and nobody can say which one was decided.
+
 ---
 
-Ipalibo Da-Wariboko · CULT+MATH LLC · November 16, 2026
+Ipalibo Da-Wariboko · CULT+MATH LLC · November 16, 2026 · Updated December 2, 2026

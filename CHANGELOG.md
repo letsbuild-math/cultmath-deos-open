@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.5 · December 2, 2026
+
+From the first field report: DEOS Open used to plan and start building a small paid web app with an AI coding agent, in one working day. What held up stays as it was. These are the five places it rubbed.
+
+- **The checker no longer says PASS.** `tools/check.mjs` checks shape, and people read "PASS" as "verified." It now prints **SHAPE OK** and lists the standard's "Done when" items as boxes for a person to tick. Anything that read the old `PASS` line needs to look for `SHAPE OK`.
+- **The checker takes a folder.** `node tools/check.mjs workspace/decisions` checks every record in it, in one run, and ends with a count. Exit 0 if every record is the right shape, 1 if any is not, 2 if nothing could be checked, so it can run in CI. Still no dependencies.
+- **W8 Working With AI → 1.1:** a sixth step. Before the session ends, write new questions (C8), failures (C9) and the day's close (C12) to the workspace. Lessons from fast troubleshooting lived only in the chat, and C15 reads only the record.
+- **P3 Release Checks → 1.1:** a new first category, **0 · Build & secrets.** The version that ships builds from a clean copy where it will run, every file kept out of version control on purpose has a named route into that build, and the build writes nothing outside its own folder. The report's deploy blocker was a file hidden from version control that the host builds from.
+- **C1 Decision Record → 1.1:** says which copy is the record. With the checker, the JSON is the record and Markdown is a view; without it, the Markdown is. Keeping both by hand means they drift.
+- README and `llms.txt` describe the checker's new output.
+
 ## 1.4 · November 20, 2026
 
 - **New: C15 The Daily Improvement Pass** (Core). Once a day, read what the day's work left behind and propose what your standards should learn from it: lessons with evidence, failure candidates, exact amendments, unfiled work. It never adopts, produces nothing on a quiet day, runs the checks your standards name, and reports two numbers that say whether it is worth running. Adapted from DEOS cm_153. Core is now 15 standards; DEOS Open is 56.

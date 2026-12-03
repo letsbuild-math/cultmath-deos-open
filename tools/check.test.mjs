@@ -3,7 +3,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { validate, schemaFor, inferSchema, SCHEMAS } from './check.mjs';
+import { spawnSync } from 'node:child_process';
+import { validate, schemaFor, inferSchema, standardFor, doneWhen, collect, SCHEMAS } from './check.mjs';
 
 for (const name of SCHEMAS) {
   test(`${name}: the passing example passes`, () => {
@@ -18,6 +19,37 @@ for (const name of SCHEMAS) {
     assert.match(schemaFor(name).description, /Standard: C\d+/);
   });
 }
+
+// Dec 2, 2026: the first field report read PASS as "verified". The checker says SHAPE OK and
+// lists the standard's "Done when" items, which only a person can check.
+for (const name of SCHEMAS) {
+  test(`${name}: its standard's "Done when" items are found`, () => {
+    assert.ok(fs.existsSync(standardFor(name)), standardFor(name));
+    assert.ok(doneWhen(name).length > 0);
+  });
+}
+
+test('a folder is checked file by file, and unnamed JSON is skipped', () => {
+  const { jobs, skipped } = collect(['examples']);
+  assert.equal(jobs.length, SCHEMAS.length * 2);
+  assert.ok(jobs.every((j) => j.name));
+  assert.deepEqual(skipped, []);
+  const forced = collect(['examples/brief.pass.json'], 'brief');
+  assert.deepEqual(forced.jobs, [{ file: 'examples/brief.pass.json', name: 'brief' }]);
+});
+
+test('the command line says SHAPE OK, never PASS, and fails a folder with one bad record', () => {
+  const run = (...a) => spawnSync(process.execPath, ['tools/check.mjs', ...a], { encoding: 'utf8' });
+  const one = run('examples/gate.pass.json');
+  assert.equal(one.status, 0);
+  assert.match(one.stdout, /^SHAPE OK/m);
+  assert.doesNotMatch(one.stdout, /\bPASS\b/);
+  assert.match(one.stdout, /\[ \] /);
+  const all = run('examples');
+  assert.equal(all.status, 1);
+  assert.match(all.stdout, /8 checked: 4 shape OK, 4 fail/);
+  assert.equal(run('README.md').status, 2);
+});
 
 test('file names map to schemas', () => {
   assert.equal(inferSchema('q4-pricing.decision-record.json'), 'decision-record');
