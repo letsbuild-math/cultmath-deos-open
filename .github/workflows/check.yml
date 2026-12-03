@@ -1,0 +1,40 @@
+# .github/workflows/check.yml — runs the repo's own checks on every pull request and every push to main.
+# DEOS Open · Ipalibo Da-Wariboko · CULT+MATH LLC · December 2, 2026 · MIT
+#
+# 1. tools/check.test.mjs: every passing example passes, every failing example fails, the checker's
+#    output and exit codes hold, and the copy states no standards count.
+# 2. tools/build-index.mjs --check: standards.json and llms.txt match the standard files, so agents
+#    (and the copy cultmath.com serves) never get stale text.
+#
+# No dependencies are installed and no secrets are used. Read-only permissions. The plain
+# pull_request trigger (not pull_request_target) runs a fork's PR without any access to this repo.
+# Actions are pinned to the commit their v4 tag pointed at on December 2, 2026.
+name: Checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Checker tests
+        run: node --test tools/check.test.mjs
+      - name: Index is current
+        run: node tools/build-index.mjs --check
