@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.6 · December 5, 2026
+
+- **C13 The Six-Lens Board → 1.1: the CRO seat is now the CMO seat.** The seats are CEO, CFO, CMO, CPO, Legal and Risk, in that order. The seat reads what it read before (positioning, value proposition, go-to-market friction, what the customer gains, where demand is and what blocks it) and now names the revenue that demand produces. The board stays six seats.
+- **Schema and examples:** `schemas/six-lens-board.schema.json` requires `CMO` in place of `CRO`, in `seats` and in `pulling_against`. A record written to 1.0 fails the checker until its `CRO` key is renamed `CMO`; nothing else in the record changes.
+
 ## 1.5 · December 2, 2026
 
 From the first field report: DEOS Open used to plan and start building a small paid web app with an AI coding agent, in one working day. What held up stays as it was. These are the five places it rubbed.

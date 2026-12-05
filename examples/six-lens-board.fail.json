@@ -12,10 +12,10 @@
     },
     "CFO": {
       "read": "Launch-week media is 40% of the quarter's budget.",
-      "tension": "Against the CRO, who wants to spend into the big week.",
+      "tension": "Against the CMO, who wants to spend into the big week.",
       "move": "Hold back late-month spend."
     },
-    "CRO": {
+    "CMO": {
       "read": "Store attention peaks the week before the holiday.",
       "tension": "Against the CFO on timing of spend.",
       "move": "Move promotion earlier."
@@ -27,7 +27,7 @@
     },
     "Risk": {
       "read": "The read rests on one calendar source.",
-      "tension": "Against the CEO and CRO.",
+      "tension": "Against the CEO and CMO.",
       "move": "Do not move the date on this alone."
     }
   }

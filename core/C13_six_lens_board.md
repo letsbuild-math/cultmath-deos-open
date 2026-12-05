@@ -1,6 +1,6 @@
 # C13 · The Six-Lens Board
 
-**Module:** Core · **Version:** 1.0
+**Module:** Core · **Version:** 1.1
 
 > **Read every big decision through six executive seats, then name the one course that satisfies most of them.**
 
@@ -18,7 +18,7 @@
    |---|---|
    | **CEO** | Vision, strategic fit, where capital goes, long-term brand. What the decision does to who they are. |
    | **CFO** | Unit economics, margin, cash, capital efficiency. What it costs and what it returns. |
-   | **CRO** | Positioning, value proposition, go-to-market friction, what the customer gains. Where demand is and what blocks it. |
+   | **CMO** | Positioning, value proposition, go-to-market friction, what the customer gains. Where demand is, what blocks it, and the revenue it produces. |
    | **CPO** | The user, simplicity, priorities, delivering value in steps. What the product actually is to the buyer. |
    | **Legal** | Contract risk, IP, structural limits, compliance. The instrument and its boundaries. |
    | **Risk** | Downside, fragility, dependencies, what can be separated. What breaks, and the exposure if it does. |
@@ -59,7 +59,7 @@
 
 - **CEO.** [read with figure]. [tension]. **[move]**
 - **CFO.** [read with figure]. [tension]. **[move]**
-- **CRO.** [read with figure]. [tension]. **[move]**
+- **CMO.** [read with figure]. [tension]. **[move]**
 - **CPO.** [read with figure]. [tension]. **[move]**
 - **Legal.** [read]. [tension]. **[move]**
 - **Risk.** [read with figure]. [tension]. **[move]**
