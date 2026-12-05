@@ -1,6 +1,6 @@
 {
   "name": "DEOS Open",
-  "version": "1.5",
+  "version": "1.6",
   "repo": "https://github.com/letsbuild-math/cultmath-deos-open",
   "guide": "https://cultmath.com/deos",
   "license": {
@@ -137,7 +137,7 @@
       "id": "C13",
       "title": "The Six-Lens Board",
       "module": "Core",
-      "version": "1.0",
+      "version": "1.1",
       "one_line": "Read every big decision through six executive seats, then name the one course that satisfies most of them.",
       "path": "core/C13_six_lens_board.md",
       "url": "https://github.com/letsbuild-math/cultmath-deos-open/blob/main/core/C13_six_lens_board.md",
