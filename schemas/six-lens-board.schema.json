@@ -38,7 +38,7 @@
       "required": [
         "CEO",
         "CFO",
-        "CRO",
+        "CMO",
         "CPO",
         "Legal",
         "Risk"
@@ -97,7 +97,7 @@
             }
           }
         },
-        "CRO": {
+        "CMO": {
           "type": "object",
           "required": [
             "read",
@@ -220,7 +220,7 @@
             "enum": [
               "CEO",
               "CFO",
-              "CRO",
+              "CMO",
               "CPO",
               "Legal",
               "Risk"
