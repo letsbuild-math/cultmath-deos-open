@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.7 · December 12, 2026
+
+From a reading of three new papers on AI and human judgment. One has data: in five experiments with 3,132 people, seeing AI advice almost wiped out "I don't know" (36% of hard questions declined without the AI, 6% with it). The advice was wrong by design, so people got about a third as many right and felt more than twice as sure. It held whether they asked for the advice or it simply appeared. (Marcoccia, Quattrociocchi and Capraro, *AI advice suppresses people's willingness to say "I don't know", even when the advice is wrong and accuracy is incentivized*, arXiv:2607.13562, 2026 (preprint).) The other two papers have no data of their own and change no standard.
+
+- **W8 Working With AI → 1.2:** three new rules. Write your own call before you read the AI's advice on a decision. "Not yet" is an answer. A label the AI made is a draft until a second method checks it.
+- **C13 The Six-Lens Board → 1.2:** if an AI writes the board, put your own call and how sure you are on paper first. "Hold this open" is a valid reconciliation. The template gains one line. The schema does not change.
+- **C8 Open Question Register → 1.1:** an answer that came only from an AI stays PROVISIONAL until its evidence is checked, and the weekly triage asks whether any question closed on AI advice alone.
+- **R5 Evidence That Proves → 1.1:** a paper with no data of its own gives you ideas to test, not findings; a label an AI made is checked against a second method.
+
 ## 1.6 · December 5, 2026
 
 - **C13 The Six-Lens Board → 1.1: the CRO seat is now the CMO seat.** The seats are CEO, CFO, CMO, CPO, Legal and Risk, in that order. The seat reads what it read before (positioning, value proposition, go-to-market friction, what the customer gains, where demand is and what blocks it) and now names the revenue that demand produces. The board stays six seats.

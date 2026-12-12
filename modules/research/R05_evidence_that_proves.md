@@ -1,6 +1,6 @@
 # R5 · Evidence That Proves
 
-**Module:** Research · **Version:** 1.0
+**Module:** Research · **Version:** 1.1
 
 > **Build the artifact so it shows the reader something they could not have known, from sources they can check.**
 
@@ -28,6 +28,8 @@
    - No health or performance claims beyond what they or a regulator published.
    - Observations may state a pattern; they may not tell a named company what to do.
    - Primary sources only. Aggregators are leads. Tool output is a draft.
+8. **A paper with no data of its own gives you ideas to test, not findings.** A theory, perspective or opinion paper can suggest an explanation worth checking. It cannot support a measured claim. If it cites a figure, get the figure from the study it cites, and say whether the paper is a preprint or published in a journal.
+9. **A label an AI made is a draft.** If an AI tagged or classified your data, check a sample against a second method (a fixed rule, a public record, or your own coding) before a finding rests on it, and report where the two disagree. A second AI pass is not a second method.
    - Everything dated, with how long it stays true.
    - Neutral to generous toward every named party.
    - Have counsel review the template once before the first external use.
@@ -60,4 +62,4 @@
 
 ---
 
-Ipalibo Da-Wariboko · CULT+MATH LLC · November 16, 2026
+Ipalibo Da-Wariboko · CULT+MATH LLC · November 16, 2026 · Updated December 12, 2026
